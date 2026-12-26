@@ -1,0 +1,38 @@
+{
+  "name": "suitecrm_project-007",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "bddgen": "bddgen",
+    "test:all": "bddgen && playwright test",
+    "test:chromium": "bddgen && playwright test --project=chromium",
+    "test:firefox": "bddgen && playwright test --project=firefox",
+    "test:webkit": "bddgen && playwright test --project=webkit",
+    "test:headed": "bddgen && playwright test --headed",
+    "report": "playwright show-report reports/playwright-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Samu-git07/SuiteCRM_Project-007.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Samu-git07/SuiteCRM_Project-007/issues"
+  },
+  "homepage": "https://github.com/Samu-git07/SuiteCRM_Project-007#readme",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.16.0",
+    "playwright": "^1.66.1",
+    "playwright-bdd": "^10.0.0"
+  }
+}
