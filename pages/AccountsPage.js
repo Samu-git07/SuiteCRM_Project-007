@@ -28,12 +28,12 @@ class AccountsPage {
   }
 
   async login(username, password) {
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
-    await this.page.waitForLoadState('networkidle');
-  }
-
+  await this.usernameInput.fill(username);
+  await this.passwordInput.fill(password);
+  await this.loginButton.click();
+  await this.usernameInput.waitFor({ state: 'hidden', timeout: 15000 });
+  await this.page.waitForLoadState('domcontentloaded');
+}
 
 // Replace navigateToAccounts() with:
 async navigateToAccounts() {
