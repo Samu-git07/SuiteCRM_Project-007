@@ -1,0 +1,8 @@
+{
+  "validCase": {
+    "subject": "QA Escalation Ticket",
+    "accountName": "Acme QA Corp",
+    "status": "New",
+    "priority": "High"
+  }
+}

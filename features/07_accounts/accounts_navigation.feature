@@ -1,7 +1,7 @@
-Feature: SuiteCRM 8 Accounts Module
+Feature: SuiteCRM 8 Accounts Navigation
   As a SuiteCRM user
-  I want to manage Accounts
-  So that I can track customer organizations accurately
+  I want to navigate to the Accounts module
+  So that I can view customer organizations
 
   Scenario: User logs in and navigates to the Accounts module
     Given the user opens the SuiteCRM login page

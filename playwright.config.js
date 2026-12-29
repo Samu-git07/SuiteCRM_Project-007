@@ -5,6 +5,7 @@ const { defineBddConfig } = require('playwright-bdd');
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
   steps: 'steps/**/*.js',
+  importTestFrom: 'fixtures/index.js',
 });
 
 module.exports = defineConfig({
