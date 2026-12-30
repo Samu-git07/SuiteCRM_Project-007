@@ -1,4 +1,5 @@
 const { expect } = require('@playwright/test');
+const { logger } = require('../utils/logger');
 
 class BaseModulePage {
   /**
@@ -22,6 +23,7 @@ class BaseModulePage {
 }
 
 async gotoLogin() {
+  logger.info('Opening SuiteCRM login page');
   const maxAttempts = 2;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {

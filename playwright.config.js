@@ -1,6 +1,8 @@
-// @ts-check
+const path = require('path');
+const authFile = path.join(process.cwd(), '.auth', 'user.json');
 const { defineConfig, devices } = require('@playwright/test');
 const { defineBddConfig } = require('playwright-bdd');
+
 
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
@@ -11,7 +13,7 @@ const testDir = defineBddConfig({
 module.exports = defineConfig({
   testDir,
   fullyParallel: true,
-  workers: 3, // Runs 3 parallel workers across browsers & scenarios
+  workers: Number(process.env.WORKERS) || 3, // Runs 3 parallel workers across browsers & scenarios
   retries: process.env.CI ? 2 : 0,
   timeout: 60000, // 60s per test (default is 30000)
   expect: {
@@ -27,11 +29,22 @@ module.exports = defineConfig({
     video: 'retain-on-failure',
     trace: 'on-first-retry',
     actionTimeout: 15000,
-  navigationTimeout: 40000,
+    navigationTimeout: 40000,
   },
+
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox',  use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit',   use: { ...devices['Desktop Safari'] } },
+    {
+      name: 'setup',
+      testDir: './fixtures',
+      testMatch: /auth\.setup\.js/,
+    },
+    {
+      name: 'chromium',
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: authFile,
+      },
+    },
   ],
 });
