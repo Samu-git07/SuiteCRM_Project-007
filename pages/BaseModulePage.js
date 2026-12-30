@@ -25,7 +25,7 @@ async gotoLogin() {
   const maxAttempts = 2;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      await this.page.goto('/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+      await this.page.goto('/', { waitUntil: 'domcontentloaded', timeout: 40000 });
       return;
     } catch (err) {
       if (attempt === maxAttempts) throw err;

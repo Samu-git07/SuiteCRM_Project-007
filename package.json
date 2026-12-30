@@ -34,5 +34,8 @@
     "allure-playwright": "^3.16.0",
     "playwright": "^1.66.1",
     "playwright-bdd": "^10.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
   }
 }

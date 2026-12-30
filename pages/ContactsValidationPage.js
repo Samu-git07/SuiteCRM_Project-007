@@ -5,18 +5,14 @@ class ContactsValidationPage extends BaseModulePage {
     super(page);
 
     this.firstNameInput = page
-      .locator('input[name="first_name"], #first_name, input[formcontrolname="first_name"]')
-      .or(page.getByLabel(/First Name/i))
-      .or(page.locator('xpath=//label[contains(normalize-space(),"First Name")]/following::input[1]'))
+      .locator('input[type="text"].form-control.form-control-sm')
       .and(page.locator(':visible'))
-      .first();
+      .nth(0);
 
     this.lastNameInput = page
-      .locator('input[name="last_name"], #last_name, input[formcontrolname="last_name"]')
-      .or(page.getByLabel(/Last Name/i))
-      .or(page.locator('xpath=//label[contains(normalize-space(),"Last Name")]/following::input[1]'))
+      .locator('input[type="text"].form-control.form-control-sm')
       .and(page.locator(':visible'))
-      .first();
+      .nth(1);
   }
 
   async saveContactWithoutLastName(firstName) {

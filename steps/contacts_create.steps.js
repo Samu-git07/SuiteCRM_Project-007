@@ -6,11 +6,13 @@ let lastCreatedContactName = '';
 
 When('the user creates a Contact from test data', async ({ contactsCreatePage }) => {
   const base = contactsData.validContact;
-  lastCreatedContactName = `${uniqueName(base.firstName)} ${base.lastName}`;
-  await contactsCreatePage.createContact({
-    ...base,
-    firstName: lastCreatedContactName.split(' ')[0],
-  });
+  const firstName = uniqueName(base.firstName);
+  lastCreatedContactName = `${firstName} ${base.lastName}`;
+  await contactsCreatePage.createContact(
+    firstName,
+    base.lastName,
+    base.accountName
+  );
 });
 
 Then('the user should see the created Contact in the list', async ({ contactsCreatePage }) => {

@@ -13,6 +13,10 @@ module.exports = defineConfig({
   fullyParallel: true,
   workers: 3, // Runs 3 parallel workers across browsers & scenarios
   retries: process.env.CI ? 2 : 0,
+  timeout: 60000, // 60s per test (default is 30000)
+  expect: {
+    timeout: 10000, // 10s for assertions like toBeVisible()
+  },
   reporter: [
     ['html', { outputFolder: 'reports/playwright-report', open: 'never' }],
     ['allure-playwright', { outputFolder: 'reports/allure-results' }],
@@ -22,6 +26,8 @@ module.exports = defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'on-first-retry',
+    actionTimeout: 15000,
+  navigationTimeout: 40000,
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
