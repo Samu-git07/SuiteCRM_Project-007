@@ -4,7 +4,7 @@ const { loadJson, uniqueName } = require('../utils/testData');
 let lastCreatedAccountName = '';
 
 When('the user creates an Account from test data', async ({ accountsCreatePage }) => {
-  const data = loadJson('data/accounts.json').validAccount;
+  const data = loadJson('accounts.json').validAccount;
   const accountName = uniqueName(data.name);
   lastCreatedAccountName = accountName;
   await accountsCreatePage.createAccount(accountName, { website: data.website });

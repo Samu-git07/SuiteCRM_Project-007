@@ -13,15 +13,23 @@ class BaseModulePage {
       .first();
     this.saveButton = page.getByRole('button', { name: /Save/i }).first();
   }
+
+  async login(username, password) {
+  await this.usernameInput.fill(username);
+  await this.passwordInput.fill(password);
+  await this.loginButton.click();
+  await this.page.waitForLoadState('domcontentloaded');
+}
+
 async gotoLogin() {
   const maxAttempts = 2;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      await this.page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await this.page.goto('/', { waitUntil: 'domcontentloaded', timeout: 25000 });
       return;
     } catch (err) {
       if (attempt === maxAttempts) throw err;
-      await this.page.waitForTimeout(3000);
+      await this.page.waitForTimeout(2000);
     }
   }
 }
@@ -56,7 +64,7 @@ async gotoLogin() {
     }
 
     await this.page.waitForLoadState('domcontentloaded');
-    await readyLocator.waitFor({ state: 'visible', timeout: 15000 });
+   await readyLocator.waitFor({ state: 'visible', timeout: 30000 });
   }
 
   async verifyRequiredFieldValidation() {

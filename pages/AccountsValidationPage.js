@@ -4,11 +4,9 @@ class AccountsValidationPage extends BaseModulePage {
   constructor(page) {
     super(page);
     this.accountNameInput = page
-      .locator('input[name="name"], #name, input[formcontrolname="name"]')
-      .or(page.getByLabel(/^Name$/i))
-      .or(page.locator('xpath=//label[contains(normalize-space(),"Name")]/following::input[1]'))
-      .and(page.locator(':visible'))
-      .first();
+  .locator('scrm-varchar-edit input[type="text"]')
+  .and(page.locator(':visible'))
+  .first();
   }
 
   async saveEmptyAccount() {
